@@ -22,6 +22,16 @@ schema.sql 与 seed.sql 各执行一次，verify.sql 可以重复执行。SQL �
 
 verify.sql 中的 `SESSION` 节设置查询参数。默认 `@verify_user_id = 1`，`@verify_canteen_id = NULL`；查看其他用户或单个食堂时，执行 SESSION 后修改对应变量，再执行目标查询节。
 
+### 江安校区扩充数据
+
+基准测试数据导入后，可用拥有 `ALTER` 权限的账号执行一次 [seed_jiang.sql](./seed_jiang.sql)。在 DataGrip 中执行整个脚本并设置遇错停止。使用 `mysql` 时，按下方示例导入且不加 `--force`。脚本核验原有食堂、档口、标签和演示账号，扩展口味标签 CHECK 约束，并为新饭局分配实际自增编号。原有饭局仍引用同一档口编号，档口和食堂显示名随目录更新。
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < database/seed_jiang.sql
+```
+
+扩充后，目录包含 8 个食堂、32 个档口和 8 种口味标签，并新增 12 场演示饭局。食堂和档口参考用户提供的校园资料及公开分享，饭局、报名与评价用来演示应用。可重复运行 `verify.sql` 查看扩充后的结果。`run_checks.py` 的固定断言对应初始 `seed.sql` 数据，应在独立基准库运行。
+
 ## 3 在终端执行
 
 在仓库根目录执行，`-p` 后由 MySQL 客户端提示输入数据库密码：

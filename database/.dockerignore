@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!schema.sql
+!seed.sql
+!app-grants.sql
